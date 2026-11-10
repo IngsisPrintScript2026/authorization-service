@@ -16,6 +16,6 @@ jobs:
     with:
       java-version: "21"
       environment: "production"
-      service_name: "permission"
+      service_name: "permission-service"
       image_route: "ghcr.io/ingsisprintscript2026/permission-service:prod"
     secrets: inherit
