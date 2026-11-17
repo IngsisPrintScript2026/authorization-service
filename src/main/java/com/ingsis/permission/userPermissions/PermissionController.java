@@ -26,36 +26,46 @@ public class PermissionController {
     }
 
     @PostMapping
-    public ResponseEntity<String> create(@AuthenticationPrincipal Jwt jwt, @RequestBody CreatePermission permissions) {
-        return ResponseEntity.ok(permissionService.createPermissions(permissions.userId(), permissions.snippetId(),
-                permissions.actions()));
+    public ResponseEntity<String> create(
+            @AuthenticationPrincipal Jwt jwt, @RequestBody CreatePermission permissions) {
+        return ResponseEntity.ok(
+                permissionService.createPermissions(
+                        permissions.userId(), permissions.snippetId(), permissions.actions()));
     }
 
     @PostMapping("/getSnippets")
-    public ResponseEntity<List<UUID>> getSnippetsId(@AuthenticationPrincipal Jwt jwt, @RequestParam String userId,
+    public ResponseEntity<List<UUID>> getSnippetsId(
+            @AuthenticationPrincipal Jwt jwt,
+            @RequestParam String userId,
             @RequestBody FilterDTO filterDTO) {
         return ResponseEntity.ok(permissionService.getSnippets(userId, filterDTO.action()));
     }
 
     @PostMapping("/update")
-    public ResponseEntity<String> update(@AuthenticationPrincipal Jwt jwt, @RequestBody CreatePermission permissions) {
-        return ResponseEntity.ok(permissionService.createPermissions(permissions.userId(), permissions.snippetId(),
-                permissions.actions()));
+    public ResponseEntity<String> update(
+            @AuthenticationPrincipal Jwt jwt, @RequestBody CreatePermission permissions) {
+        return ResponseEntity.ok(
+                permissionService.createPermissions(
+                        permissions.userId(), permissions.snippetId(), permissions.actions()));
     }
 
     @DeleteMapping("/delete")
-    public ResponseEntity<String> delete(@AuthenticationPrincipal Jwt jwt, @RequestParam String userId,
+    public ResponseEntity<String> delete(
+            @AuthenticationPrincipal Jwt jwt,
+            @RequestParam String userId,
             @RequestBody UUID snippetId) {
         return ResponseEntity.ok(permissionService.deletePermission(snippetId, userId));
     }
 
     @DeleteMapping()
-    public ResponseEntity<String> deleteSnippet(@AuthenticationPrincipal Jwt jwt, @RequestBody UUID snippetId) {
+    public ResponseEntity<String> deleteSnippet(
+            @AuthenticationPrincipal Jwt jwt, @RequestBody UUID snippetId) {
         return ResponseEntity.ok(permissionService.deleteSnippetPermission(snippetId));
     }
 
     @GetMapping()
-    public ResponseEntity<String> getUserId(@AuthenticationPrincipal Jwt jwt, @RequestParam UUID snippetId) {
+    public ResponseEntity<String> getUserId(
+            @AuthenticationPrincipal Jwt jwt, @RequestParam UUID snippetId) {
         return ResponseEntity.ok(permissionService.getUserIdBySnippetId(snippetId).getUserId());
     }
 }

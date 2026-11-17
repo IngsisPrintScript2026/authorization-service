@@ -10,9 +10,7 @@ import java.util.UUID;
 
 @Entity
 public class UserPermissions {
-    @Id
-    @GeneratedValue()
-    private UUID id;
+    @Id @GeneratedValue() private UUID id;
 
     private String userId;
 
@@ -27,8 +25,7 @@ public class UserPermissions {
         this.action = action;
     }
 
-    public UserPermissions() {
-    }
+    public UserPermissions() {}
 
     public String getUserId() {
         return userId;

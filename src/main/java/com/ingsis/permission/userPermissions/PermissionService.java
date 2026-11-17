@@ -14,14 +14,18 @@ public class PermissionService {
         this.permissionRepository = permissionRepository;
     }
 
-    public String createPermissions(String userId, UUID snippetId, AuthorizationActions authorizationActions) {
+    public String createPermissions(
+            String userId, UUID snippetId, AuthorizationActions authorizationActions) {
         permissionRepository.save(new UserPermissions(userId, snippetId, authorizationActions));
         return "Permission created";
     }
 
     public List<UUID> getSnippets(String userId, AuthorizationActions authorizationActions) {
-        return permissionRepository.findByUserIdAndAction(userId, authorizationActions.name()).stream()
-                .map(UserPermissions::getSnippetId).toList();
+        return permissionRepository
+                .findByUserIdAndAction(userId, authorizationActions.name())
+                .stream()
+                .map(UserPermissions::getSnippetId)
+                .toList();
     }
 
     public String deletePermission(UUID snippetId, String userId) {

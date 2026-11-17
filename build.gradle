@@ -73,23 +73,6 @@ tasks.named("bootJar") {
    Tests / Coverage
    ======================= */
 
-tasks.named('test') {
-    useJUnitPlatform()
-    finalizedBy(tasks.named('jacocoTestReport'))
-}
-
-jacoco {
-    toolVersion = '0.8.11'
-}
-
-tasks.named('jacocoTestReport', JacocoReport) {
-    dependsOn(tasks.test)
-    reports {
-        xml.required = true
-        html.required = true
-        csv.required = false
-    }
-}
 
 /* =======================
    Git hooks
@@ -114,21 +97,9 @@ tasks.named("build") {
    Quality
    ======================= */
 
-spotless {
-    java {
-        target 'src/**/*.java'
-        eclipse().configFile("config/eclipse-java-style.xml")
-        importOrder()
-        removeUnusedImports()
-        lineEndings = 'UNIX'
-    }
-}
+/* =======================
+   Calidad: formato, Checkstyle y cobertura >= 80 % (como PrintScript)
+   ======================= */
 
-checkstyle {
-    toolVersion = '10.12.0'
-    configFile = file("$rootDir/config/checkstyle/checkstyle.xml")
-}
-
-tasks.named('check') {
-    dependsOn 'spotlessCheck', 'checkstyleMain', 'jacocoTestReport'
-}
+ext.coverageExcludes = ['**/SecurityConfig*', '**/dto/**']
+apply from: 'gradle/quality.gradle'

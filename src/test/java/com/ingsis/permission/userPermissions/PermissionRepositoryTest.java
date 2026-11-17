@@ -11,12 +11,18 @@ class PermissionRepositoryTest {
 
     @Test
     void repositoryInterfaceHasRepositoryAnnotationAndMethods() throws ClassNotFoundException {
-        Class<?> repoClass = Class.forName("com.ingsis.permission.userPermissions.PermissionRepository");
+        Class<?> repoClass =
+                Class.forName("com.ingsis.permission.userPermissions.PermissionRepository");
 
         assertThat(repoClass.getAnnotation(Repository.class)).isNotNull();
 
-        var methodNames = Arrays.stream(repoClass.getDeclaredMethods()).map(Method::getName).toList();
-        assertThat(methodNames).contains("findByUserIdAndAction", "deleteBySnippetIdAndUserId", "deleteBySnippetId",
-                "findBySnippetId");
+        var methodNames =
+                Arrays.stream(repoClass.getDeclaredMethods()).map(Method::getName).toList();
+        assertThat(methodNames)
+                .contains(
+                        "findByUserIdAndAction",
+                        "deleteBySnippetIdAndUserId",
+                        "deleteBySnippetId",
+                        "findBySnippetId");
     }
 }

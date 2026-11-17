@@ -12,7 +12,8 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface PermissionRepository extends JpaRepository<UserPermissions, UUID> {
 
-    @Query("""
+    @Query(
+            """
             SELECT p
             FROM UserPermissions p
             WHERE p.userId = :userId
@@ -21,26 +22,31 @@ public interface PermissionRepository extends JpaRepository<UserPermissions, UUI
                  OR (:action <> 'ALL' AND p.action <> 'ALL')
               )
             """)
-    List<UserPermissions> findByUserIdAndAction(@Param("userId") String userId, @Param("action") String action);
+    List<UserPermissions> findByUserIdAndAction(
+            @Param("userId") String userId, @Param("action") String action);
 
     @Modifying
     @Transactional
-    @Query("""
+    @Query(
+            """
             DELETE FROM UserPermissions p
             WHERE p.snippetId = :snippetId
               AND p.userId = :userId
             """)
-    void deleteBySnippetIdAndUserId(@Param("snippetId") UUID snippetId, @Param("userId") String userId);
+    void deleteBySnippetIdAndUserId(
+            @Param("snippetId") UUID snippetId, @Param("userId") String userId);
 
     @Modifying
     @Transactional
-    @Query("""
+    @Query(
+            """
             DELETE FROM UserPermissions p
             WHERE p.snippetId = :snippetId
             """)
     void deleteBySnippetId(UUID snippetId);
 
-    @Query("""
+    @Query(
+            """
             SELECT p
             FROM UserPermissions p
             WHERE p.snippetId = :snippetId

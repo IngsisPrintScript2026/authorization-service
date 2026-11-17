@@ -9,6 +9,7 @@ class PermissionServiceApplicationTest {
 
     @Test
     void applicationClassAnnotatedWithSpringBootApplication() {
-        assertThat(PermissionServiceApplication.class.getAnnotation(SpringBootApplication.class)).isNotNull();
+        assertThat(PermissionServiceApplication.class.getAnnotation(SpringBootApplication.class))
+                .isNotNull();
     }
 }

@@ -45,9 +45,12 @@ class PermissionServiceTest {
         var userId = "u2";
         var sid1 = UUID.randomUUID();
         var sid2 = UUID.randomUUID();
-        var repoList = List.of(new UserPermissions(userId, sid1, AuthorizationActions.READ),
-                new UserPermissions(userId, sid2, AuthorizationActions.READ));
-        when(repository.findByUserIdAndAction(userId, AuthorizationActions.READ.name())).thenReturn(repoList);
+        var repoList =
+                List.of(
+                        new UserPermissions(userId, sid1, AuthorizationActions.READ),
+                        new UserPermissions(userId, sid2, AuthorizationActions.READ));
+        when(repository.findByUserIdAndAction(userId, AuthorizationActions.READ.name()))
+                .thenReturn(repoList);
 
         var res = service.getSnippets(userId, AuthorizationActions.READ);
 
