@@ -35,6 +35,10 @@ public class UserPermissions {
         return snippetId;
     }
 
+    public void setAction(AuthorizationActions action) {
+        this.action = action;
+    }
+
     public AuthorizationActions getAction() {
         return action;
     }

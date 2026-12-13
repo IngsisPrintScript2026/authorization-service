@@ -1,12 +1,16 @@
 package com.ingsis.permission.userPermissions;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.ingsis.permission.userPermissions.dto.AuthorizationActions;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -38,6 +42,42 @@ class PermissionServiceTest {
         assertThat(captor.getValue().getUserId()).isEqualTo(userId);
         assertThat(captor.getValue().getSnippetId()).isEqualTo(sid);
         assertThat(captor.getValue().getAction()).isEqualTo(action);
+    }
+
+    @Test
+    void createPermissions_rejectsAUserThatAlreadyHasAccess() {
+        var sid = UUID.randomUUID();
+        when(repository.existsBySnippetIdAndUserId(sid, "u1")).thenReturn(true);
+
+        assertThatThrownBy(() -> service.createPermissions("u1", sid, AuthorizationActions.READ))
+                .isInstanceOf(PermissionAlreadyExistsException.class)
+                .hasMessageContaining("u1");
+        verify(repository, never()).save(any());
+    }
+
+    @Test
+    void updatePermission_changesTheExistingRowInsteadOfAddingOne() {
+        var sid = UUID.randomUUID();
+        var existing = new UserPermissions("u1", sid, AuthorizationActions.READ);
+        when(repository.findFirstBySnippetIdAndUserId(sid, "u1")).thenReturn(Optional.of(existing));
+
+        assertThat(service.updatePermission("u1", sid, AuthorizationActions.ALL))
+                .isEqualTo("Permission updated");
+        verify(repository).save(existing);
+        assertThat(existing.getAction()).isEqualTo(AuthorizationActions.ALL);
+    }
+
+    @Test
+    void updatePermission_createsItWhenMissing() {
+        var sid = UUID.randomUUID();
+        when(repository.findFirstBySnippetIdAndUserId(sid, "u9")).thenReturn(Optional.empty());
+
+        service.updatePermission("u9", sid, AuthorizationActions.READ);
+
+        ArgumentCaptor<UserPermissions> captor = ArgumentCaptor.forClass(UserPermissions.class);
+        verify(repository).save(captor.capture());
+        assertThat(captor.getValue().getUserId()).isEqualTo("u9");
+        assertThat(captor.getValue().getAction()).isEqualTo(AuthorizationActions.READ);
     }
 
     @Test

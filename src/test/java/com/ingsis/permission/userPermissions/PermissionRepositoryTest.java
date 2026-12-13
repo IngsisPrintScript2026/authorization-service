@@ -23,6 +23,8 @@ class PermissionRepositoryTest {
                         "findByUserIdAndAction",
                         "deleteBySnippetIdAndUserId",
                         "deleteBySnippetId",
-                        "findBySnippetId");
+                        "findBySnippetId",
+                        "existsBySnippetIdAndUserId",
+                        "findFirstBySnippetIdAndUserId");
     }
 }

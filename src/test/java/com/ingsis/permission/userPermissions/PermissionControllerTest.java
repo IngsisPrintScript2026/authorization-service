@@ -11,6 +11,7 @@ import com.ingsis.permission.userPermissions.dto.FilterDTO;
 import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
+import org.springframework.http.HttpStatus;
 
 /** Each endpoint delegates to PermissionService and returns its result with 200. */
 class PermissionControllerTest {
@@ -23,9 +24,23 @@ class PermissionControllerTest {
     void createAndUpdateStoreThePermission() {
         CreatePermission request = new CreatePermission("ana", snippet, AuthorizationActions.ALL);
         when(service.createPermissions("ana", snippet, AuthorizationActions.ALL)).thenReturn("ok");
+        when(service.updatePermission("ana", snippet, AuthorizationActions.ALL))
+                .thenReturn("updated");
 
         assertEquals("ok", controller.create(null, request).getBody());
-        assertEquals("ok", controller.update(null, request).getBody());
+        assertEquals("updated", controller.update(null, request).getBody());
+    }
+
+    @Test
+    void sharingAgainWithSomeoneWhoHasAccessIsAConflict() {
+        CreatePermission request = new CreatePermission("ana", snippet, AuthorizationActions.READ);
+        when(service.createPermissions("ana", snippet, AuthorizationActions.READ))
+                .thenThrow(new PermissionAlreadyExistsException("ana", snippet));
+
+        var response = controller.create(null, request);
+
+        assertEquals(HttpStatus.CONFLICT, response.getStatusCode());
+        assertEquals("User ana already has access to snippet " + snippet, response.getBody());
     }
 
     @Test
