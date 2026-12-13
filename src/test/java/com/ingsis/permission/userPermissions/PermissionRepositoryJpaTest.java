@@ -8,6 +8,7 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
+import org.springframework.dao.DataIntegrityViolationException;
 
 /** The queries that keep one permission per user and snippet, against a real (H2) database. */
 @DataJpaTest(properties = "spring.jpa.hibernate.ddl-auto=create-drop")
@@ -40,5 +41,18 @@ class PermissionRepositoryJpaTest {
                 .singleElement()
                 .extracting(UserPermissions::getAction)
                 .isEqualTo(AuthorizationActions.ALL);
+    }
+
+    @Test
+    void theDatabaseRejectsASecondRowForTheSameUserAndSnippet() {
+        UUID snippet = UUID.randomUUID();
+        repository.saveAndFlush(new UserPermissions("pepe", snippet, AuthorizationActions.READ));
+
+        assertThatThrownBy(
+                        () ->
+                                repository.saveAndFlush(
+                                        new UserPermissions(
+                                                "pepe", snippet, AuthorizationActions.READ)))
+                .isInstanceOf(DataIntegrityViolationException.class);
     }
 }
