@@ -13,7 +13,6 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 
-/** Each endpoint delegates to PermissionService and returns its result with 200. */
 class PermissionControllerTest {
 
     private final PermissionService service = mock(PermissionService.class);

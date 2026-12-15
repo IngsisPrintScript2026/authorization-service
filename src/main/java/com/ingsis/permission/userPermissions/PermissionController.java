@@ -26,7 +26,6 @@ public class PermissionController {
         this.permissionService = permissionService;
     }
 
-    /** 409 if the user already has access to the snippet: it is shared only once. */
     @PostMapping
     public ResponseEntity<String> create(
             @AuthenticationPrincipal Jwt jwt, @RequestBody CreatePermission permissions) {

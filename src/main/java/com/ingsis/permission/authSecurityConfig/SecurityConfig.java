@@ -32,12 +32,7 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests(
-                        auth ->
-                                auth.requestMatchers(OpenApiConfig.PUBLIC_PATHS)
-                                        .permitAll()
-                                        .anyRequest()
-                                        .authenticated())
+        http.authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .oauth2ResourceServer(oauth2 -> oauth2.jwt(withDefaults()))
                 .csrf(AbstractHttpConfigurer::disable);

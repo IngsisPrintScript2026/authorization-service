@@ -13,7 +13,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface PermissionRepository extends JpaRepository<UserPermissions, UUID> {
 
-    /** Whether the user already has a permission (owner or shared) on the snippet. */
     boolean existsBySnippetIdAndUserId(UUID snippetId, String userId);
 
     Optional<UserPermissions> findFirstBySnippetIdAndUserId(UUID snippetId, String userId);

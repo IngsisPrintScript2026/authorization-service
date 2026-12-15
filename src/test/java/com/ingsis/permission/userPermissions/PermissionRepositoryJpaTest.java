@@ -10,7 +10,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.dao.DataIntegrityViolationException;
 
-/** The queries that keep one permission per user and snippet, against a real (H2) database. */
 @DataJpaTest(properties = "spring.jpa.hibernate.ddl-auto=create-drop")
 class PermissionRepositoryJpaTest {
 

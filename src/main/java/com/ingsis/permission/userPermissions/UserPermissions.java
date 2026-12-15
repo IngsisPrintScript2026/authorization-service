@@ -10,9 +10,6 @@ import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import java.util.UUID;
 
-/**
- * One permission per user and snippet: sharing twice is rejected (409), and the DB enforces it too.
- */
 @Entity
 @Table(
         uniqueConstraints =

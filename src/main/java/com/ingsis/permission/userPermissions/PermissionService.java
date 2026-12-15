@@ -14,10 +14,6 @@ public class PermissionService {
         this.permissionRepository = permissionRepository;
     }
 
-    /**
-     * A user has at most one permission per snippet: sharing again with someone who already has
-     * access (or with the owner) is rejected instead of storing a duplicate row.
-     */
     public String createPermissions(
             String userId, UUID snippetId, AuthorizationActions authorizationActions) {
         if (permissionRepository.existsBySnippetIdAndUserId(snippetId, userId)) {
@@ -27,7 +23,6 @@ public class PermissionService {
         return "Permission created";
     }
 
-    /** Changes the action of the user's permission on the snippet, or creates it if missing. */
     public String updatePermission(
             String userId, UUID snippetId, AuthorizationActions authorizationActions) {
         UserPermissions permission =
